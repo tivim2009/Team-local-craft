@@ -1,7 +1,11 @@
-// Client-side demonstration only: accounts are stored in this browser's localStorage
-// and the logged-in session is kept in sessionStorage.
+// Accounts are stored in this browser's localStorage and the active session is
+// kept in sessionStorage.
 const USERS_KEY = "artisanUsers";
 const SESSION_KEY = "artisanSession";
+
+const accountType = document.getElementById("accountType");
+const storeNameGroup = document.getElementById("storeNameGroup");
+const storeNameInput = document.getElementById("storeName");
 
 function getUsers() {
   try {
@@ -25,9 +29,24 @@ function showMessage(text, ok) {
   box.className = "message " + (ok ? "success" : "error");
 }
 
+function updateAccountFields() {
+  if (!accountType || !storeNameGroup || !storeNameInput) return;
+  const isSeller = accountType.value === "seller";
+  storeNameGroup.hidden = !isSeller;
+  storeNameInput.required = isSeller;
+  document.getElementById("locationLabel").textContent = isSeller ? "Your region" : "Delivery Region";
+  document.getElementById("categoryLabel").textContent = isSeller ? "Main craft category" : "Favourite Craft Category";
+}
+
 // ---------- Registration ----------
 const registerForm = document.getElementById("registerForm");
 if (registerForm) {
+  if (new URLSearchParams(window.location.search).get("role") === "seller") {
+    accountType.value = "seller";
+  }
+  updateAccountFields();
+  accountType.addEventListener("change", updateAccountFields);
+
   registerForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const name = document.getElementById("fullname").value.trim();
@@ -35,6 +54,8 @@ if (registerForm) {
     const mobile = document.getElementById("mobile").value.trim();
     const location = document.getElementById("location").value;
     const category = document.getElementById("category").value;
+    const role = accountType.value;
+    const storeName = role === "seller" ? storeNameInput.value.trim() : "";
     const password = document.getElementById("regPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
 
@@ -47,7 +68,16 @@ if (registerForm) {
       showMessage("This email is already registered. Please log in.", false);
       return;
     }
-    users.push({ name: name, email: email, mobile: mobile, location: location, category: category, password: password });
+    users.push({
+      name: name,
+      email: email,
+      mobile: mobile,
+      location: location,
+      category: category,
+      role: role,
+      storeName: storeName,
+      password: password
+    });
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
     showMessage("Registration successful! Redirecting to login...", true);
     registerForm.reset();
@@ -67,24 +97,29 @@ if (loginForm) {
       showMessage("Invalid email or password.", false);
       return;
     }
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ name: user.name, email: user.email, guest: false }));
-    window.location.href = "dashboard.html";
+    const role = user.role === "seller" ? "seller" : "buyer";
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      name: user.name,
+      email: user.email,
+      role: role,
+      storeName: user.storeName || "",
+      location: user.location || "",
+      guest: false
+    }));
+    window.location.href = role === "seller" ? "dashboard.html" : "index.html";
   });
 }
 
-// ---------- Dashboard: welcome message, guest access and logout ----------
+// ---------- Seller dashboard access and logout ----------
 const welcome = document.getElementById("welcomeName");
 if (welcome) {
-  const params = new URLSearchParams(window.location.search);
-  let session = getSession();
-  if (params.get("guest") === "true") {
-    session = { name: "Guest", guest: true };
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  }
-  if (!session) {
+  const session = getSession();
+  if (!session || session.role !== "seller") {
     window.location.href = "login.html";
   } else {
     welcome.textContent = "Welcome, " + session.name + "!";
+    document.getElementById("storeName").textContent = session.storeName || session.name + "'s Store";
+    document.getElementById("storeLocation").textContent = session.location || "India";
   }
   const logout = document.getElementById("logoutLink");
   logout.addEventListener("click", function (event) {

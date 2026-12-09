@@ -2,12 +2,31 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+    --ink: #30221c;
+    --indigo: #263d4a;
+    --terracotta: #98402d;
+    --accent: #b65b3b;
+    --gold: #c69a48;
+    --parchment: #f8f2e7;
+    --sand: #eee2cf;
+    --line: #dfd1bd;
 }
 
 body {
-    background-color: #f6f1ea;
-    color: #333333;
+    background-color: var(--parchment);
+    background-image:
+        repeating-linear-gradient(45deg, rgba(152, 64, 45, 0.018) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(-45deg, rgba(198, 154, 72, 0.018) 0 1px, transparent 1px 14px);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 /* ---------- Login and Registration (Flexbox) ---------- */
@@ -20,41 +39,51 @@ body {
 }
 
 .auth-card {
-    background: #ffffff;
-    padding: 25px 30px;
-    border-radius: 6px;
-    border: 1px solid #d9cbb8;
+    position: relative;
+    background: #fffdf9;
+    padding: 34px 36px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--terracotta);
+    outline: 1px solid rgba(198, 154, 72, 0.38);
+    outline-offset: -7px;
     width: 100%;
-    max-width: 400px;
+    max-width: 460px;
+    box-shadow: 0 16px 38px rgba(48, 34, 28, 0.1);
 }
 
 .brand-title {
     text-align: center;
-    color: #8a3b12;
-    font-size: 26px;
+    color: var(--indigo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 4px;
 }
 
 .tagline {
     text-align: center;
     font-size: 13px;
-    color: #666666;
-    margin-bottom: 15px;
+    color: #6d5e51;
+    margin-bottom: 22px;
 }
 
 .auth-card h2 {
     text-align: center;
-    margin-bottom: 20px;
-    color: #5c2e0e;
-    font-size: 20px;
+    margin-bottom: 22px;
+    color: var(--terracotta);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 23px;
 }
 
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     font-weight: bold;
     font-size: 14px;
 }
@@ -62,26 +91,30 @@ body {
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
+    padding: 11px 12px;
+    border: 1px solid #c9b89f;
+    border-radius: 2px;
     font-size: 14px;
+    background: #fffefa;
+    color: var(--ink);
 }
 
 .form-group input:focus,
 .form-group select:focus {
-    outline: 2px solid #b5541c;
-    border-color: #b5541c;
+    outline: none;
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(152, 64, 45, 0.14);
 }
 
 .btn {
-    padding: 10px;
-    background-color: #8a3b12;
+    padding: 12px;
+    background-color: var(--indigo);
     color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 2px;
     font-weight: bold;
     cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .btn-full {
@@ -89,7 +122,8 @@ body {
 }
 
 .btn:hover {
-    background-color: #b5541c;
+    background-color: var(--terracotta);
+    transform: translateY(-1px);
 }
 
 .message {
@@ -114,7 +148,7 @@ body {
 }
 
 .auth-footer a {
-    color: #b5541c;
+    color: var(--terracotta);
     text-decoration: none;
 }
 
@@ -125,7 +159,7 @@ body {
 .note {
     margin-top: 15px;
     font-size: 11px;
-    color: #777777;
+    color: #71685f;
     text-align: center;
 }
 

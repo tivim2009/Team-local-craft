@@ -1,4 +1,4 @@
-// Artisan Marketplace - search, filters, cart counter, mobile menu and sample order form
+// Artisan Marketplace - search, filters, cart counter, mobile menu and order review
 document.addEventListener("DOMContentLoaded", function () {
   const cards = Array.from(document.querySelectorAll(".product-card"));
   const searchBox = document.getElementById("productSearch");
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ---------- Sample order form (front-end validation only) ----------
+  // ---------- Order details review ----------
   const form = document.getElementById("orderForm");
   const message = document.getElementById("formMessage");
   const dateInput = document.getElementById("deliveryDate");
@@ -114,8 +114,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     const data = new FormData(form);
     message.className = "form-message success";
-    message.textContent = "Sample order checked: " + data.get("quantity") + " x " + data.get("product") +
+    message.textContent = "Order details reviewed: " + data.get("quantity") + " x " + data.get("product") +
       " for " + data.get("customer") + ", delivery on " + data.get("deliveryDate") +
-      " to PIN " + data.get("pincode") + ". No real order or payment was created.";
+      " to PIN " + data.get("pincode") + ". This page has not submitted the order or collected payment.";
   });
 });

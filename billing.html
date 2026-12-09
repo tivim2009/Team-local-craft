@@ -5,30 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Artisan Marketplace - Order Billing</title>
 <style>
+:root {
+  color-scheme: light;
+  --ink: #30221c;
+  --indigo: #263d4a;
+  --terracotta: #98402d;
+  --gold: #c69a48;
+  --parchment: #f8f2e7;
+  --sand: #eee2cf;
+  --line: #dfd1bd;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #faf3ea; color: #3b2a1e; }
-header { background: #8b4a2b; color: white; text-align: center; padding: 24px 12px; }
-header h1 { margin: 0; font-size: 28px; }
-header p { margin: 8px 0 0; }
-.container { max-width: 900px; margin: 28px auto; padding: 22px; background: white; border-radius: 10px; box-shadow: 0 2px 10px #00000018; }
-h2 { color: #8b4a2b; margin-top: 0; }
-.note { background: #fbeedd; padding: 12px; border-left: 4px solid #c9822b; margin-bottom: 18px; }
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--parchment);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(152, 64, 45, 0.018) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(198, 154, 72, 0.018) 0 1px, transparent 1px 14px);
+  color: var(--ink);
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+header {
+  background: var(--indigo);
+  color: #fffaf0;
+  text-align: center;
+  padding: 24px 12px 20px;
+  border-bottom: 4px solid var(--gold);
+}
+header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+header p { margin: 6px 0 0; color: #e7dcc9; }
+.container {
+  max-width: 980px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  outline: 1px solid rgba(198, 154, 72, 0.35);
+  outline-offset: -7px;
+  box-shadow: 0 14px 36px rgba(48, 34, 28, 0.09);
+}
+h2, .summary h3 {
+  color: var(--indigo);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+h2 { margin: 0 0 16px; font-size: 30px; }
+.note {
+  background: var(--sand);
+  padding: 14px 16px;
+  border-left: 4px solid var(--terracotta);
+  margin-bottom: 18px;
+  color: #51443a;
+}
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; margin: 18px 0; }
-th, td { border: 1px solid #e6d5c3; padding: 12px; text-align: left; }
-th { background: #f6e6d3; color: #8b4a2b; }
-input { width: 75px; padding: 7px; border: 1px solid #c4a98e; border-radius: 4px; }
-.summary { max-width: 360px; margin: 18px 0 0 auto; padding: 16px; background: #fdf8f2; border: 1px solid #e6d5c3; border-radius: 8px; }
-.summary p { display: flex; justify-content: space-between; margin: 10px 0; }
-.grand { border-top: 1px solid #c4a98e; padding-top: 12px; font-size: 19px; font-weight: bold; color: #8b4a2b; }
-button { background: #8b4a2b; color: white; border: 0; border-radius: 5px; padding: 11px 18px; cursor: pointer; font-size: 15px; }
-button:hover { background: #a65d3a; }
-button.secondary { background: #7a6a5c; }
+th, td {
+  border: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+}
+th {
+  background: var(--indigo);
+  color: #fffaf0;
+  font-weight: 600;
+}
+tbody tr:nth-child(even) { background: #faf5ec; }
+tbody tr:hover { background: #f3eadb; }
+input {
+  width: 75px;
+  padding: 8px;
+  border: 1px solid #c9b89f;
+  border-radius: 2px;
+  background: #fffdf9;
+  color: var(--ink);
+}
+input:focus { border-color: var(--terracotta); }
+.summary {
+  max-width: 380px;
+  margin: 20px 0 0 auto;
+  padding: 18px;
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  border-top: 3px double var(--terracotta);
+}
+.summary h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+.summary p { display: flex; justify-content: space-between; gap: 16px; margin: 10px 0; }
+.grand {
+  border-top: 1px solid var(--gold);
+  padding-top: 12px;
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--terracotta);
+}
+button {
+  background: var(--indigo);
+  color: #fffaf0;
+  border: 0;
+  border-radius: 2px;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+button:hover { background: var(--terracotta); transform: translateY(-1px); }
+button.secondary { background: #71685f; }
+button.secondary:hover { background: var(--terracotta); }
 .actions { text-align: right; margin-top: 15px; }
-.message { color: #b3261e; min-height: 20px; margin: 10px 0 0; font-size: 14px; }
-.topnav { margin-top: 12px; } .topnav a { color: #fff; margin: 0 10px; font-size: 14px; }
-footer { text-align: center; color: #7a6a5c; padding: 18px; font-size: 13px; }
-@media (max-width: 650px) { .container { margin: 12px; padding: 14px; } table { min-width: 560px; } header h1 { font-size: 23px; } }
+.message { color: #a12e24; min-height: 20px; margin: 10px 0 0; font-size: 14px; }
+.topnav { margin-top: 14px; }
+.topnav a {
+  color: #fffaf0;
+  margin: 0 10px;
+  font-size: 14px;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+.topnav a:hover { color: #e7c77f; text-decoration: underline; }
+footer { text-align: center; color: #6d5e51; padding: 18px; font-size: 13px; }
+@media (max-width: 650px) {
+  header h1 { font-size: 26px; }
+  .container { margin: 14px 10px; padding: 22px 16px; outline-offset: -5px; }
+  table { min-width: 560px; }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .actions button { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -55,11 +167,11 @@ footer { text-align: center; color: #7a6a5c; padding: 18px; font-size: 13px; }
 <section class="summary"><h3>Billing Summary</h3>
 <p><span>Total Items:</span><span id="totalItems">0</span></p>
 <p><span>Subtotal:</span><span>&#8377; <span id="subtotal">0.00</span></span></p>
-<p><span>GST (5% demo rate):</span><span>&#8377; <span id="tax">0.00</span></span></p>
+<p><span>GST (5%):</span><span>&#8377; <span id="tax">0.00</span></span></p>
 <p><span>Delivery Charge:</span><span>&#8377; <span id="delivery">0.00</span></span></p>
 <p class="grand"><span>Final Total:</span><span>&#8377; <span id="grandTotal">0.00</span></span></p></section>
 </main>
-<footer>Artisan Product Marketplace and Digital Storefront | 26CS101 - Software Development Practices</footer>
+<footer>Artisan Product Marketplace and Digital Storefront</footer>
 <script src="calculation.js"></script>
 </body>
 </html>
