@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f6f1ea;
+    color: #333333;
+}
+
+/* ---------- Login and Registration (Flexbox) ---------- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 6px;
+    border: 1px solid #d9cbb8;
+    width: 100%;
+    max-width: 400px;
+}
+
+.brand-title {
+    text-align: center;
+    color: #8a3b12;
+    font-size: 26px;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 15px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #5c2e0e;
+    font-size: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #b5541c;
+    border-color: #b5541c;
+}
+
+.btn {
+    padding: 10px;
+    background-color: #8a3b12;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #b5541c;
+}
+
+.message {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.message.success {
+    color: #1e7b34;
+}
+
+.message.error {
+    color: #c0392b;
+}
+
+.auth-footer {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-footer a {
+    color: #b5541c;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.note {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #777777;
+    text-align: center;
+}
+
+/* ---------- Dashboard navigation (nested lists) ---------- */
+.navbar {
+    background-color: #5c2e0e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 50px;
+}
+
+.brand {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 18px;
+    display: block;
+    font-size: 14px;
+}
+
+.nav-links > li:hover {
+    background-color: #b5541c;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    background-color: #ffffff;
+    list-style: none;
+    min-width: 230px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu li a {
+    color: #333333;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f6f1ea;
+    color: #5c2e0e;
+}
+
+/* Core dropdown trigger: show the submenu on hover or keyboard focus */
+.nav-links li:hover .dropdown-menu,
+.nav-links li:focus-within .dropdown-menu {
+    display: block;
+}
+
+/* ---------- Dashboard content ---------- */
+.dashboard-content {
+    padding: 25px;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    color: #5c2e0e;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    background: #ffffff;
+    padding: 15px;
+    border: 1px solid #ddd2c2;
+    border-left: 4px solid #8a3b12;
+    border-radius: 4px;
+}
+
+.stat-number {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8a3b12;
+    margin-bottom: 5px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.info-card {
+    background: #ffffff;
+    padding: 15px;
+    border: 1px solid #ddd2c2;
+    border-radius: 4px;
+}
+
+.info-card h2 {
+    font-size: 16px;
+    color: #5c2e0e;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.quick-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b5541c;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.quick-link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #5c2e0e;
+    color: #ffffff;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stats-grid {
+        flex-direction: column;
+    }
+}
