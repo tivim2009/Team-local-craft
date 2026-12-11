@@ -5,6 +5,28 @@ const FREE_DELIVERY_LIMIT = 2000;
 const MAX_QUANTITY = 500;
 const CART_KEY = "artisanCart";
 
+const productRows = document.getElementById("productRows");
+window.ARTISAN_PRODUCTS.forEach(function (product) {
+  const row = productRows.insertRow();
+  row.insertCell().textContent = product.id;
+  row.insertCell().textContent = product.name;
+  const priceCell = row.insertCell();
+  priceCell.className = "price";
+  priceCell.textContent = product.price;
+  const quantityCell = row.insertCell();
+  const quantityInput = document.createElement("input");
+  quantityInput.className = "quantity";
+  quantityInput.type = "number";
+  quantityInput.min = "0";
+  quantityInput.max = String(MAX_QUANTITY);
+  quantityInput.value = "0";
+  quantityInput.setAttribute("aria-label", "Quantity of " + product.name);
+  quantityCell.appendChild(quantityInput);
+  const totalCell = row.insertCell();
+  totalCell.className = "item-total";
+  totalCell.textContent = "0.00";
+});
+
 function calculateBill() {
   let subtotal = 0;
   let totalItems = 0;
@@ -84,6 +106,9 @@ function loadCart() {
 }
 
 function resetOrder() {
+  if (!window.confirm("Reset all quantities and clear the saved cart?")) {
+    return;
+  }
   document.querySelectorAll(".quantity").forEach(function (input) {
     input.value = 0;
   });

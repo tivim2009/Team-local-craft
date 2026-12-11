@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse handmade pottery, textiles and crafts from artisans across India.">
+  <title>Shop handmade goods | Artisan Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A</span>
+        <span><strong>Artisan Marketplace</strong><small>Handmade goods from India</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-controls="primaryNav" aria-expanded="false">Menu</button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="shop.html" aria-current="page">Shop</a>
+        <a href="about.html">Our story</a>
+        <a href="promise.html">Fair trade</a>
+        <a href="seller.html">Sell with us</a>
+        <a href="login.html?role=buyer">Buyer sign in</a>
+        <a class="nav-cta" href="billing.html">Basket (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="shop section-wrap">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h1>Find something you love</h1>
+        </div>
+        <p>Browse handmade goods, or narrow the collection by region and craft.</p>
+      </div>
+
+      <div class="shop-tools">
+        <label class="search-box">
+          <span aria-hidden="true">&#8981;</span>
+          <input type="search" id="productSearch" aria-label="Search products" placeholder="Search the collection">
+        </label>
+        <label>
+          <span class="visually-hidden">Choose a region</span>
+          <select id="regionFilter" aria-label="Filter by region">
+            <option value="all">All regions</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Karnataka">Karnataka</option>
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">Choose a craft</span>
+          <select id="categoryFilter" aria-label="Filter by craft">
+            <option value="all">All crafts</option>
+            <option value="Textiles">Textiles</option>
+            <option value="Pottery">Pottery</option>
+            <option value="Metalcraft">Metalcraft</option>
+            <option value="Woodcraft">Woodcraft</option>
+          </select>
+        </label>
+        <button class="reset-button" id="resetFilters" type="button">Clear</button>
+      </div>
+
+      <div class="result-line">
+        <p id="resultCount">Showing 6 handmade products</p>
+        <p>In your basket: <strong id="cartTotal">0</strong> · <a href="billing.html">View basket</a></p>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <strong>Nothing found just yet.</strong>
+        <span>Try a different search or clear the filters.</span>
+      </div>
+    </section>
+
+    <section class="basket-next-step reveal">
+      <div>
+        <p class="eyebrow">YOUR NEXT STEP</p>
+        <h2>Ready to see your basket?</h2>
+        <p>Check your chosen products and calculate a demo bill.</p>
+      </div>
+      <a class="button" href="billing.html">Review basket and bill</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark">A</span>
+        <span><strong>Artisan Marketplace</strong><small>Handmade goods from India</small></span>
+      </a>
+      <div class="footer-info">
+        <p><a href="about.html">Our story</a> · <a href="promise.html">Fair-trade promise</a> · <a href="seller.html">Sell with us</a></p>
+      </div>
+      <a class="back-top" href="#main-content">Back to top &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>

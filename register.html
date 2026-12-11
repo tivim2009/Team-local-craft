@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Artisan Marketplace - Registration</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="auth-container">
 <section class="auth-card">
 <h1 class="brand-title">Artisan Marketplace</h1>
-<p class="tagline">Join as a buyer or artisan seller</p>
+<p class="tagline">Create a buyer account or a separate seller account</p>
 <h2>Create your account</h2>
 <form id="registerForm">
+<p class="required-note">All fields shown are required. Passwords must be at least 8 characters; choose a unique password you do not use elsewhere.</p>
 <div class="form-group">
 <label for="fullname">Full Name</label>
 <input type="text" id="fullname" minlength="3" maxlength="50" required placeholder="Enter full name">
@@ -62,7 +64,8 @@
 </div>
 <div class="form-group">
 <label for="regPassword">Create Password</label>
-<input type="password" id="regPassword" minlength="8" required placeholder="At least 8 characters">
+<input type="password" id="regPassword" minlength="8" required aria-describedby="passwordRules" placeholder="At least 8 characters">
+<small class="password-rules" id="passwordRules">Required: at least 8 characters.</small>
 </div>
 <div class="form-group">
 <label for="confirmPassword">Confirm Password</label>
@@ -71,7 +74,8 @@
 <button class="btn btn-full" type="submit">Register</button>
 <p id="message" class="message" aria-live="polite"></p>
 </form>
-<p class="auth-footer">Already registered? <a href="login.html">Login here</a></p>
+<p class="auth-footer">Already registered? <a href="login.html">Sign in here</a></p>
+<p class="auth-footer"><a href="index.html">Back to the buyer storefront</a></p>
 <p class="note">Your account is stored in this browser. Use a unique password and avoid reusing one from another website.</p>
 </section>
 </main>

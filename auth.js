@@ -81,13 +81,21 @@ if (registerForm) {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
     showMessage("Registration successful! Redirecting to login...", true);
     registerForm.reset();
-    setTimeout(function () { window.location.href = "login.html"; }, 1500);
+    setTimeout(function () { window.location.href = "login.html?role=" + encodeURIComponent(role); }, 1500);
   });
 }
 
 // ---------- Login ----------
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  const loginTagline = document.getElementById("loginTagline");
+  if (loginTagline && requestedRole === "seller") {
+    loginTagline.textContent = "Sign in to your seller space.";
+  } else if (loginTagline && requestedRole === "buyer") {
+    loginTagline.textContent = "Sign in to your buyer account.";
+  }
+
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const email = document.getElementById("email").value.trim().toLowerCase();
@@ -95,6 +103,10 @@ if (loginForm) {
     const user = getUsers().find(function (u) { return u.email === email && u.password === password; });
     if (!user) {
       showMessage("Invalid email or password.", false);
+      return;
+    }
+    if ((requestedRole === "seller" || requestedRole === "buyer") && user.role !== requestedRole) {
+      showMessage("This page is for " + requestedRole + " accounts. Please use a " + requestedRole + " account.", false);
       return;
     }
     const role = user.role === "seller" ? "seller" : "buyer";
@@ -115,16 +127,18 @@ const welcome = document.getElementById("welcomeName");
 if (welcome) {
   const session = getSession();
   if (!session || session.role !== "seller") {
-    window.location.href = "login.html";
+    window.location.href = "login.html?role=seller";
   } else {
-    welcome.textContent = "Welcome, " + session.name + "!";
-    document.getElementById("storeName").textContent = session.storeName || session.name + "'s Store";
+    welcome.textContent = session.name;
+    const sellerStoreName = session.storeName || session.name + "'s Store";
+    document.getElementById("storeName").textContent = sellerStoreName;
+    document.getElementById("summaryStoreName").textContent = sellerStoreName;
     document.getElementById("storeLocation").textContent = session.location || "India";
   }
   const logout = document.getElementById("logoutLink");
   logout.addEventListener("click", function (event) {
     event.preventDefault();
     sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = "login.html";
+    window.location.href = "login.html?role=seller";
   });
 }

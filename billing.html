@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Artisan Marketplace - Order Billing</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root {
   color-scheme: light;
@@ -145,21 +146,14 @@ footer { text-align: center; color: #6d5e51; padding: 18px; font-size: 13px; }
 </head>
 <body>
 <header><h1>Artisan Marketplace</h1><p>Artisan Product Marketplace and Digital Storefront</p>
-<nav class="topnav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#shop">Shop</a><a href="dashboard.html">Dashboard</a><a href="login.html">Login</a></nav></header>
+<nav class="topnav" aria-label="Main navigation"><a href="index.html">Buyer home</a><a href="shop.html">Shop</a><a href="seller.html">Sell with us</a><a href="login.html?role=buyer">Buyer sign in</a><a href="billing.html" aria-current="page">Basket</a></nav></header>
 <main class="container">
 <h2>Artisan Order Billing</h2>
-<div class="note">Products added to the cart on the store page appear here automatically. Change the quantities if needed and click Calculate Bill. Delivery is free for orders of &#8377;2000 or more.</div>
+<div class="note">Products added to the cart on the store page appear here automatically. Change quantities if needed and click Calculate Bill. This page calculates a demo bill; it does not place an order or collect payment. Delivery is free for orders of &#8377;2,000 or more.</div>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Product ID</th><th>Handmade Product</th><th>Price (&#8377;)</th><th>Quantity</th><th>Item Total (&#8377;)</th></tr></thead>
-<tbody>
-<tr><td>AP-01</td><td>Hand-woven Cotton Saree</td><td class="price">1499</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Hand-woven Cotton Saree"></td><td class="item-total">0.00</td></tr>
-<tr><td>AP-02</td><td>Brass Oil Lamp</td><td class="price">899</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Brass Oil Lamp"></td><td class="item-total">0.00</td></tr>
-<tr><td>AP-03</td><td>Blue Pottery Serving Bowl</td><td class="price">950</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Blue Pottery Serving Bowl"></td><td class="item-total">0.00</td></tr>
-<tr><td>AP-04</td><td>Block-printed Cotton Stole</td><td class="price">550</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Block-printed Cotton Stole"></td><td class="item-total">0.00</td></tr>
-<tr><td>AP-05</td><td>Terracotta Flower Vase</td><td class="price">650</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Terracotta Flower Vase"></td><td class="item-total">0.00</td></tr>
-<tr><td>AP-06</td><td>Wooden Stacking Toy Set</td><td class="price">750</td><td><input class="quantity" type="number" min="0" max="500" value="0" aria-label="Quantity of Wooden Stacking Toy Set"></td><td class="item-total">0.00</td></tr>
-</tbody>
+<tbody id="productRows"></tbody>
 </table>
 </div>
 <p class="message" id="message"></p>
@@ -171,7 +165,8 @@ footer { text-align: center; color: #6d5e51; padding: 18px; font-size: 13px; }
 <p><span>Delivery Charge:</span><span>&#8377; <span id="delivery">0.00</span></span></p>
 <p class="grand"><span>Final Total:</span><span>&#8377; <span id="grandTotal">0.00</span></span></p></section>
 </main>
-<footer>Artisan Product Marketplace and Digital Storefront</footer>
+<footer><a href="about.html">Our story</a> · <a href="promise.html">Fair-trade promise</a> · <a href="delivery-review.html">Delivery details demo</a><br>Free delivery on orders of &#8377;2,000 or more. Return terms are not configured yet; confirm eligibility before ordering.</footer>
+<script src="products.js"></script>
 <script src="calculation.js"></script>
 </body>
 </html>

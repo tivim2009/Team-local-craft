@@ -163,6 +163,19 @@ body {
     text-align: center;
 }
 
+.required-note {
+    margin-bottom: 16px;
+    color: #71685f;
+    font-size: 12px;
+}
+
+.password-rules {
+    display: block;
+    margin-top: 5px;
+    color: #71685f;
+    font-size: 12px;
+}
+
 /* ---------- Dashboard navigation (nested lists) ---------- */
 .navbar {
     background-color: #5c2e0e;

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artisan Marketplace Seller Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root {
@@ -91,15 +92,15 @@ html { scroll-padding-top: 70px; }
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link active" href="#top">Seller dashboard</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#top" aria-current="page">Seller dashboard</a></li>
         <li class="nav-item"><a class="nav-link" href="#orders">Orders</a></li>
         <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
         <li class="nav-item"><a class="nav-link" href="#guidelines">Guidelines</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html">View storefront</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Buyer storefront</a></li>
       </ul>
       <div class="d-flex align-items-center gap-3">
         <span class="text-white small">Welcome, <strong id="welcomeName">Seller</strong></span>
-        <a class="btn btn-outline-light btn-sm" id="logoutLink" href="login.html">Log out</a>
+        <a class="btn btn-outline-light btn-sm" id="logoutLink" href="login.html?role=seller">Log out</a>
       </div>
     </div>
   </div>
@@ -107,13 +108,14 @@ html { scroll-padding-top: 70px; }
 
 <main class="container my-4" id="top">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div><h1 class="h3 mb-0">Seller dashboard</h1><p class="text-muted mb-0"><span id="storeName">Meena Handicrafts</span>, <span id="storeLocation">Coimbatore, Tamil Nadu</span></p></div>
+    <div><h1 class="h3 mb-0">Seller dashboard</h1><p class="text-muted mb-0"><span id="storeName">Your store</span>, <span id="storeLocation">India</span></p></div>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">+ Add a new product</button>
   </div>
+  <div class="alert alert-info" role="note">Demo dashboard: the metrics, catalogue listings, and order history below are sample marketplace data, not account-specific sales.</div>
 
   <!-- Summary cards -->
   <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3"><div class="card h-100 shadow-sm"><div class="card-body"><div class="text-muted small">Products listed</div><div class="stat" id="statProducts">6</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card h-100 shadow-sm"><div class="card-body"><div class="text-muted small">Sample products listed</div><div class="stat" id="statProducts">0</div></div></div></div>
     <div class="col-6 col-lg-3"><div class="card h-100 shadow-sm"><div class="card-body"><div class="text-muted small">Orders this month</div><div class="stat">24</div></div></div></div>
     <div class="col-6 col-lg-3"><div class="card h-100 shadow-sm"><div class="card-body"><div class="text-muted small">Revenue</div><div class="stat">₹28,450</div></div></div></div>
     <div class="col-6 col-lg-3"><div class="card h-100 shadow-sm"><div class="card-body"><div class="text-muted small">Average rating</div><div class="stat">4.6 ★</div></div></div></div>
@@ -125,11 +127,11 @@ html { scroll-padding-top: 70px; }
       <div class="card shadow-sm mb-4">
         <div class="card-header">Store summary</div>
         <div class="card-body">
-          <h2 class="h5">Meena Handicrafts</h2>
+          <h2 class="h5" id="summaryStoreName">Your store</h2>
           <div class="progress mb-3" role="progressbar" aria-label="Profile completion" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:75%">75% profile complete</div></div>
           <ul class="list-group list-group-flush">
-            <li class="list-group-item d-flex justify-content-between px-0"><span>Featured product</span><strong>Cotton Saree</strong></li>
-            <li class="list-group-item d-flex justify-content-between px-0"><span>Products listed</span><strong id="sideCount">6</strong></li>
+            <li class="list-group-item d-flex justify-content-between px-0"><span>Featured product</span><strong id="sideFeatured"></strong></li>
+            <li class="list-group-item d-flex justify-content-between px-0"><span>Products listed</span><strong id="sideCount"></strong></li>
             <li class="list-group-item d-flex justify-content-between px-0"><span>Store status</span><span class="badge text-bg-success">Active</span></li>
           </ul>
         </div>
@@ -150,11 +152,11 @@ html { scroll-padding-top: 70px; }
         <div class="card-header d-flex justify-content-between align-items-center">Featured product <span class="badge text-bg-warning">Best seller</span></div>
         <div class="card-body">
           <div class="row align-items-center g-3">
-            <div class="col-md-4"><img class="thumb rounded" src="images/saree.jpg" alt="Hand-woven cotton saree"></div>
+            <div class="col-md-4"><img class="thumb rounded" id="featuredImage" alt=""></div>
             <div class="col-md-8">
-              <h2 class="h4">Hand-woven Cotton Saree</h2>
-              <p class="text-muted mb-1">Tamil Nadu, Textiles</p>
-              <p>Pure cotton saree woven on a traditional handloom and dyed with natural colours. Price: <strong>₹1,499</strong></p>
+              <h2 class="h4" id="featuredName"></h2>
+              <p class="text-muted mb-1" id="featuredMeta"></p>
+              <p><span id="featuredDescription"></span> Price: <strong id="featuredPrice"></strong></p>
               <span class="badge text-bg-primary">Handloom</span> <span class="badge text-bg-secondary">Eco-friendly</span> <span class="badge text-bg-success">In stock: 14</span>
             </div>
           </div>
@@ -162,17 +164,11 @@ html { scroll-padding-top: 70px; }
       </div>
 
       <div class="card shadow-sm mb-4" id="orders">
-        <div class="card-header">Recent orders</div>
+        <div class="card-header">Recent sample orders</div>
         <div class="table-responsive">
           <table class="table table-striped table-hover align-middle mb-0">
             <thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>ORD1001</td><td>Hand-woven Cotton Saree</td><td>1</td><td>₹1,499</td><td><span class="badge text-bg-success">Delivered</span></td></tr>
-              <tr><td>ORD1002</td><td>Brass Oil Lamp</td><td>2</td><td>₹1,798</td><td><span class="badge text-bg-warning">In delivery</span></td></tr>
-              <tr><td>ORD1003</td><td>Blue Pottery Serving Bowl</td><td>1</td><td>₹950</td><td><span class="badge text-bg-info">Confirmed</span></td></tr>
-              <tr><td>ORD1004</td><td>Block-printed Cotton Stole</td><td>3</td><td>₹1,650</td><td><span class="badge text-bg-success">Delivered</span></td></tr>
-              <tr><td>ORD1005</td><td>Wooden Stacking Toy Set</td><td>1</td><td>₹750</td><td><span class="badge text-bg-danger">Payment failed</span></td></tr>
-            </tbody>
+            <tbody id="orderRows"></tbody>
           </table>
         </div>
       </div>
@@ -187,17 +183,12 @@ html { scroll-padding-top: 70px; }
         <tbody id="listingRows"></tbody>
       </table>
     </div>
-    <p class="small text-muted m-3 mb-0">New listings appear here after you add them.</p>
+    <p class="small text-muted m-3 mb-0">Sample catalogue entries; additions in this demo are temporary and do not update a seller account.</p>
   </section>
 
   <!-- Categories -->
   <h2 class="h4 mt-4" id="categories">Product categories</h2>
-  <div class="row g-3 mb-4" id="catRow">
-    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100 shadow-sm"><img class="thumb card-img-top" src="images/stole.jpg" alt="Textiles"><div class="card-body"><h3 class="h6">Textiles</h3><span class="badge text-bg-primary">2 products</span></div></div></div>
-    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100 shadow-sm"><img class="thumb card-img-top" src="images/bowl.jpg" alt="Pottery"><div class="card-body"><h3 class="h6">Pottery</h3><span class="badge text-bg-primary">2 products</span></div></div></div>
-    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100 shadow-sm"><img class="thumb card-img-top" src="images/lamp.jpg" alt="Metalcraft"><div class="card-body"><h3 class="h6">Metalcraft</h3><span class="badge text-bg-primary">1 product</span></div></div></div>
-    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100 shadow-sm"><img class="thumb card-img-top" src="images/toy.jpg" alt="Woodcraft"><div class="card-body"><h3 class="h6">Woodcraft</h3><span class="badge text-bg-primary">1 product</span></div></div></div>
-  </div>
+  <div class="row g-3 mb-4" id="catRow"></div>
 
   <!-- Guidelines -->
   <h2 class="h4" id="guidelines">Responsible selling guidelines</h2>
@@ -207,6 +198,9 @@ html { scroll-padding-top: 70px; }
     <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h6">Eco-friendly packaging</h3><p class="mb-0 small">Prefer natural fibres and recycled paper.</p></div></div></div>
   </div>
 </main>
+<footer class="container text-center text-muted small pb-4">
+  <a href="about.html">Our story</a> · <a href="promise.html">Fair-trade promise</a> · <a href="seller.html">Seller space</a>
+</footer>
 
 <!-- Add product modal -->
 <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
@@ -231,11 +225,77 @@ html { scroll-padding-top: 70px; }
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="auth.js"></script>
+<script src="products.js"></script>
 <script>
 const form = document.getElementById("productForm");
-let count = 6;
+const products = window.ARTISAN_PRODUCTS;
+let count = products.length;
 // Hide a thumbnail if the images/ folder is missing
 document.querySelectorAll("img").forEach(i => i.addEventListener("error", () => i.style.visibility = "hidden"));
+
+const featured = products[0];
+document.getElementById("sideFeatured").textContent = featured.name;
+document.getElementById("featuredName").textContent = featured.name;
+document.getElementById("featuredMeta").textContent = featured.region + ", " + featured.category;
+document.getElementById("featuredDescription").textContent = featured.description;
+document.getElementById("featuredPrice").textContent = "₹" + featured.price.toLocaleString("en-IN");
+document.getElementById("featuredImage").src = featured.image;
+document.getElementById("featuredImage").alt = featured.alt;
+document.getElementById("statProducts").textContent = count;
+document.getElementById("sideCount").textContent = count;
+
+products.forEach(product => {
+  const row = document.getElementById("listingRows").insertRow();
+  [product.name, product.category, "₹" + product.price.toLocaleString("en-IN"), product.stock].forEach(value => row.insertCell().textContent = value);
+  const status = document.createElement("span");
+  status.className = "badge text-bg-success";
+  status.textContent = "Available";
+  row.insertCell().appendChild(status);
+});
+
+[
+  { id: "ORD1001", productId: "AP-01", quantity: 1, status: "Delivered", badge: "success" },
+  { id: "ORD1002", productId: "AP-02", quantity: 2, status: "In delivery", badge: "warning" },
+  { id: "ORD1003", productId: "AP-03", quantity: 1, status: "Confirmed", badge: "info" },
+  { id: "ORD1004", productId: "AP-04", quantity: 3, status: "Delivered", badge: "success" },
+  { id: "ORD1005", productId: "AP-06", quantity: 1, status: "Cancelled", badge: "secondary" }
+].forEach(order => {
+  const product = products.find(item => item.id === order.productId);
+  const row = document.getElementById("orderRows").insertRow();
+  [order.id, product.name, order.quantity, "₹" + (product.price * order.quantity).toLocaleString("en-IN")].forEach(value => row.insertCell().textContent = value);
+  const status = document.createElement("span");
+  status.className = "badge text-bg-" + order.badge;
+  status.textContent = order.status;
+  row.insertCell().appendChild(status);
+});
+
+const categoryMap = new Map();
+products.forEach(product => {
+  if (!categoryMap.has(product.category)) categoryMap.set(product.category, product);
+});
+categoryMap.forEach((product, category) => {
+  const categoryProducts = products.filter(item => item.category === category);
+  const column = document.createElement("div");
+  column.className = "col-12 col-sm-6 col-lg-3";
+  const card = document.createElement("div");
+  card.className = "card h-100 shadow-sm";
+  const image = document.createElement("img");
+  image.className = "thumb card-img-top";
+  image.src = product.image;
+  image.alt = category;
+  const body = document.createElement("div");
+  body.className = "card-body";
+  const title = document.createElement("h3");
+  title.className = "h6";
+  title.textContent = category;
+  const badge = document.createElement("span");
+  badge.className = "badge text-bg-primary";
+  badge.textContent = categoryProducts.length + (categoryProducts.length === 1 ? " product" : " products");
+  body.append(title, badge);
+  card.append(image, body);
+  column.appendChild(card);
+  document.getElementById("catRow").appendChild(column);
+});
 
 form.addEventListener("submit", e => {
   e.preventDefault();
