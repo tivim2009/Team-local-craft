@@ -60,6 +60,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- Search and filters ----------
   if (searchBox && regionFilter && categoryFilter && resetButton && resultCount && emptyState) {
+    Array.from(new Set(products.map(function (product) { return product.category; }))).
+      sort(function (a, b) { return a.localeCompare(b); }).
+      forEach(function (category) {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+      });
+
     function applyFilters() {
       const query = searchBox.value.trim().toLowerCase();
       const region = regionFilter.value;

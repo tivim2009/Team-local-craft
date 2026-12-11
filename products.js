@@ -64,5 +64,181 @@ window.ARTISAN_PRODUCTS = [
     alt: "Wooden stacking toy set",
     description: "Lacquered wooden toys turned on a lathe and coloured with child-safe natural dyes.",
     stock: 16
+  },
+  {
+    id: "AP-07",
+    name: "Jaipur Blue Pottery Tea Cup Pair",
+    price: 680,
+    region: "Rajasthan",
+    category: "Pottery",
+    image: "images/tea cup.jpg",
+    alt: "Blue and white Jaipur pottery",
+    description: "A pair of hand-painted tea cups finished in Jaipur's signature blue and white patterns.",
+    stock: 9
+  },
+  {
+    id: "AP-08",
+    name: "Hand-painted Terracotta Planter",
+    price: 520,
+    region: "West Bengal",
+    category: "Pottery",
+    image: "images/plant pot.jpg",
+    alt: "Handmade terracotta pottery",
+    description: "A small terracotta planter shaped by hand and decorated with traditional painted details.",
+    stock: 11
+  },
+  {
+    id: "AP-09",
+    name: "Handwoven Cotton Cushion Cover",
+    price: 720,
+    region: "Tamil Nadu",
+    category: "Textiles",
+    image: "images/cushion cover.jpg",
+    alt: "Hand-printed cotton textile",
+    description: "A soft cotton cushion cover made with handloom fabric and a block-printed pattern.",
+    stock: 13
+  },
+  {
+    id: "AP-10",
+    name: "Indigo Block-printed Table Runner",
+    price: 890,
+    region: "Rajasthan",
+    category: "Textiles",
+    image: "images/table runner.jpg",
+    alt: "Handwoven and dyed textile",
+    description: "A cotton table runner printed by hand with indigo-inspired traditional motifs.",
+    stock: 8
+  },
+  {
+    id: "AP-11",
+    name: "Lacquered Wooden Desk Organizer",
+    price: 620,
+    region: "Karnataka",
+    category: "Woodcraft",
+    image: "images/table.jpg",
+    alt: "Colourful lacquered woodcraft",
+    description: "A compact desk organizer turned from wood and finished with a bright lacquer coating.",
+    stock: 7
+  },
+  {
+    id: "AP-12",
+    name: "Hand-finished Brass Incense Holder",
+    price: 480,
+    region: "Tamil Nadu",
+    category: "Metalcraft",
+    image: "images/holder.jpg",
+    alt: "Hand-finished brass craft",
+    description: "A sturdy brass incense holder with a polished finish, made by traditional metalworkers.",
+    stock: 15
+  },
+  {
+    id: "AP-13",
+    name: "Tamil Terracotta Oil Bowl",
+    price: 430,
+    region: "Tamil Nadu",
+    category: "Pottery",
+    image: "images/oil bowl.jpg",
+    alt: "Handmade terracotta pottery",
+    description: "A small earthenware bowl shaped by hand by a Tamil Nadu potter.",
+    stock: 10
+  },
+  {
+    id: "AP-14",
+    name: "Carved Neemwood Serving Board",
+    price: 780,
+    region: "Tamil Nadu",
+    category: "Woodcraft",
+    image: "images/neem.jpg",
+    alt: "Traditional handmade woodcraft",
+    description: "A useful serving board carved from neemwood and finished by hand.",
+    stock: 6
+  },
+  {
+    id: "AP-15",
+    name: "Rajasthani Brass Diya",
+    price: 590,
+    region: "Rajasthan",
+    category: "Metalcraft",
+    image: "images/diya.jpg",
+    alt: "Hand-finished brass lamp",
+    description: "A decorative brass diya made by a traditional metalworker in Rajasthan.",
+    stock: 12
+  },
+  {
+    id: "AP-16",
+    name: "Painted Wooden Keepsake Box",
+    price: 840,
+    region: "Rajasthan",
+    category: "Woodcraft",
+    image: "images/keepsake.jpg",
+    alt: "Colourful handmade woodcraft",
+    description: "A wooden keepsake box with a bright hand-painted finish inspired by Rajasthan.",
+    stock: 8
+  },
+  {
+    id: "AP-17",
+    name: "Bengal Handloom Cotton Scarf",
+    price: 640,
+    region: "West Bengal",
+    category: "Textiles",
+    image: "images/scarf.jpg",
+    alt: "Handloom cotton textile",
+    description: "A lightweight cotton scarf woven on a traditional loom in West Bengal.",
+    stock: 11
+  },
+  {
+    id: "AP-18",
+    name: "Dokra-inspired Brass Bell",
+    price: 720,
+    region: "West Bengal",
+    category: "Metalcraft",
+    image: "images/bell.jpg",
+    alt: "Handcrafted metalwork",
+    description: "A small decorative brass bell with details inspired by Bengal metalwork.",
+    stock: 7
+  },
+  {
+    id: "AP-19",
+    name: "Carved Wooden Fish Ornament",
+    price: 560,
+    region: "West Bengal",
+    category: "Woodcraft",
+    image: "images/fish.jpg",
+    alt: "Hand-carved wooden craft",
+    description: "A hand-carved wooden fish ornament made by a West Bengal craftsperson.",
+    stock: 9
+  },
+  {
+    id: "AP-20",
+    name: "Karnataka Handloom Cotton Towel",
+    price: 510,
+    region: "Karnataka",
+    category: "Textiles",
+    image: "images/towel.jpg",
+    alt: "Handwoven cotton textile",
+    description: "A soft cotton towel woven by hand in Karnataka for everyday use.",
+    stock: 14
+  },
+  {
+    id: "AP-21",
+    name: "Karnataka Clay Spice Jar",
+    price: 460,
+    region: "Karnataka",
+    category: "Pottery",
+    image: "images/spice jar.jpg",
+    alt: "Handmade clay pottery",
+    description: "A practical clay jar shaped and kiln-fired by a Karnataka potter.",
+    stock: 10
+  },
+  {
+    id: "AP-22",
+    name: "Karnataka Brass Pooja Bell",
+    price: 690,
+    region: "Karnataka",
+    category: "Metalcraft",
+    image: "images/pooja bell.jpg",
+    alt: "Traditional handmade brass craft",
+    description: "A hand-finished brass bell made by a traditional metal artisan in Karnataka.",
+    stock: 8
   }
 ];
